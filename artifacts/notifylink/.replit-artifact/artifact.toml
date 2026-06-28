@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "NotifyLink"
+version = "1.0.0"
+id = "artifacts/notifylink"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 25657
+
+[services.development]
+run = "pnpm --filter @workspace/notifylink run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/notifylink", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/notifylink", "run", "serve" ]
+
+[services.env]
+PORT = "25657"
+BASE_PATH = "/"
